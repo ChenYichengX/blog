@@ -8,4 +8,5 @@ import com.chen.blog.entity.User;
  */
 public interface UserService {
     User checkUser(String userName,String passWord);
+    User register(User user);
 }

@@ -51,7 +51,8 @@ public class WebConfig extends WebMvcConfigurationSupport {
         registry.addInterceptor(new LoginInterceptor())
                 .addPathPatterns("/admin/**")
                 .excludePathPatterns("/admin")
-                .excludePathPatterns("/admin/login").excludePathPatterns("/static/**")
+                .excludePathPatterns("/admin/login")
+                .excludePathPatterns("/admin/register").excludePathPatterns("/static/**")
                 .excludePathPatterns("/admin/static/**");
     }
 
