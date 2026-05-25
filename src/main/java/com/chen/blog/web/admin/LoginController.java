@@ -53,4 +53,29 @@ public class LoginController {
         session.removeAttribute("user");
         return "redirect:/admin";
     }
+
+    @GetMapping("/register")
+    public String registerPage(){
+        return "admin/register";
+    }
+
+    @PostMapping("/register")
+    public String register(@RequestParam String nickName,
+                           @RequestParam String userName,
+                           @RequestParam String passWord,
+                           @RequestParam String email,
+                           RedirectAttributes redirectAttributes){
+        User user = new User();
+        user.setNickName(nickName);
+        user.setUserName(userName);
+        user.setPassWord(passWord);
+        user.setEmail(email);
+        User result = userService.register(user);
+        if (result == null) {
+            redirectAttributes.addFlashAttribute("message", "用户名已存在");
+            return "redirect:/admin/register";
+        }
+        redirectAttributes.addFlashAttribute("message", "注册成功，请登录");
+        return "redirect:/admin";
+    }
 }

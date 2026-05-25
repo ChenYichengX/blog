@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+    <head th:replace="admin/back_fragments :: head(~{::title})">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>用户注册</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+        <link rel="stylesheet" href="../../static/css/me.css">
+    </head>
+    <body>
+        <br><br><br>
+        <div class="m-container m-padded-tb-massive" style="max-width: 30em !important;">
+            <div class="ui middle aligned center aligned grid">
+                <div class="column">
+                    <h2 class="ui teal image header">
+                        <div class="content">
+                            用户注册
+                        </div>
+                    </h2>
+                    <form class="ui large form" method="post" action="#" th:action="@{/admin/register}">
+                        <div class="ui segment">
+                            <div class="field">
+                                <div class="ui left icon input">
+                                    <i class="user icon"></i>
+                                    <input type="text" name="nickName" placeholder="昵称">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div class="ui left icon input">
+                                    <i class="user circle icon"></i>
+                                    <input type="text" name="userName" placeholder="用户名">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div class="ui left icon input">
+                                    <i class="lock icon"></i>
+                                    <input type="password" name="passWord" placeholder="密码">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div class="ui left icon input">
+                                    <i class="mail icon"></i>
+                                    <input type="text" name="email" placeholder="邮箱">
+                                </div>
+                            </div>
+                            <button class="ui fluid large teal submit button">注  册</button>
+                        </div>
+                        <div class="ui error message"></div>
+                        <div class="ui negative message" th:unless="${#strings.isEmpty(message)}" th:text="${message}"></div>
+                    </form>
+                    <div class="ui message">
+                        已有账号？<a href="#" th:href="@{/admin}">返回登录</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <th:block th:replace="_fragments :: script">
+            <script src="https://cdn.jsdelivr.net/npm/jquery@3.2/dist/jquery.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.js"></script>
+        </th:block>
+    <script>
+        $('.ui.form').form({
+            fields : {
+                nickName : {
+                    identifier : 'nickName',
+                    rules : [{
+                        type : 'empty',
+                        prompt: '请输入昵称'
+                    }]
+                },
+                userName : {
+                    identifier : 'userName',
+                    rules : [{
+                        type : 'empty',
+                        prompt: '请输入用户名'
+                    }]
+                },
+                passWord : {
+                    identifier : 'passWord',
+                    rules : [{
+                        type : 'empty',
+                        prompt: '请输入密码'
+                    }]
+                },
+                email : {
+                    identifier : 'email',
+                    rules : [{
+                        type : 'email',
+                        prompt: '请输入有效的邮箱地址'
+                    }]
+                },
+            }
+        });
+    </script>
+    </body>
+</html>

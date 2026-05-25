@@ -22,4 +22,17 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByUserNameAndPassWord(userName, MD5Util.code(passWord));
         return user;
     }
+
+    @Override
+    public User register(User user) {
+        if (userRepository.findByUserName(user.getUserName()) != null) {
+            return null;
+        }
+        user.setPassWord(MD5Util.code(user.getPassWord()));
+        user.setType(0);
+        user.setAvatar("https://picsum.photos/id/1/800/450?image=1");
+        user.setCreateTime(new java.util.Date());
+        user.setUpdateTime(new java.util.Date());
+        return userRepository.save(user);
+    }
 }
